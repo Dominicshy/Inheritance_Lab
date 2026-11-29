@@ -11,18 +11,21 @@ static void printAccount(const Bankaccount& account) {
 static Bankaccount createAccountFromInput() {
 	string id;
 	string name;
-	double balance;
+	double b;
 	cout << "Enter id" << endl;
 	cin >> id;
-	cout << "Enter start balance " << endl;
-	cin >> balance;
 
+
+	cout << "Enter start balance " << endl;
+	cin >> b;
 	if (cin.fail()) {
 		cin.clear();
 		cin.ignore();
 		cout << "try again" << endl;
 	}
-	return Bankaccount(name, id, balance);
+	
+	
+	return Bankaccount(name, id, b) , checkingaccount(name, id, b) , savingaccount(name, id, b);
 }
 
 int main() {
@@ -30,12 +33,12 @@ int main() {
 	void Menu();
 	void fail();
 	Bankaccount accountname;
-	checkingaccount checkname;
-	savingaccount savename;
+	
 	vector<Bankaccount> account;
 
-	vector<std::unique_ptr<checkingaccount>> checkaccount;
-	vector<std::unique_ptr<savingaccount>> saveaccount;
+	vector<std::unique_ptr<Bankaccount>> checkaccount;
+	vector<std::unique_ptr<Bankaccount>> saveaccount;
+	
 	\
 	// my void set i use to save time and pain to put them inside my code
 
@@ -49,9 +52,12 @@ int main() {
 	int k = 0;
 	int p = 0;
 	int l;
+	int b = 0;
 	string id;
 	string name;
-	
+	checkingaccount checkname(name, id, b);
+	savingaccount savename(name, id, b);
+
 	Menu();
 	cin >> i;
 	// we loop until they want to get out the program
@@ -60,39 +66,23 @@ int main() {
 		// where the use sign a account or log into it
 		switch (i) {
 		case 1:
-			cout << "what account you want to make" << endl;
-			cout << "1 basic bankaccount" << endl;
-			cout << "2 checking account" << endl;
-			cout << "3 saving account" << endl;
-			cin >> k;
-			switch (k) {
+			cout << "Enter name" << endl;
+			cin >> name;
 				
 
-			case 1:
-				cout << "Enter name" << endl;
-				cin >> name;
-
-				createAccountFromInput();
+				
+			    createAccountFromInput();
+				
+				
 				// where we get the name and add to the vector
 				accountname.setname(name);
 				account.push_back(Bankaccount(accountname));
-				Menu();
-				cin >> i;
-				break;
-			case 2:
-				cout << "Enter name" << endl;
-				cin >> name;
+				
 
 				// where we get the name and add to the vector
 				checkname.setname(name);
 				checkaccount.push_back(std::make_unique<checkingaccount>(checkname));
-				Menu();
-				cin >> i;
 				
-				break;
-			case 3:
-				cout << "Enter name" << endl;
-				cin >> name;
 
 
 				
@@ -104,24 +94,23 @@ int main() {
 				
 				break;
 
-			}
 			
 
 
 		case 2:
-			cout << "what account you want to make" << endl;
-			cout << "1 basic bankaccount" << endl;
-			cout << "2 checking account" << endl;
-			cout << "3 saving account" << endl;
+			cout << "what account to log in" << endl;
+			cout << "1 checking account" << endl;
+			cout << "2 saving account" << endl;
+			cout << "3 basic bankaccount" << endl;
 			cin >> p;
+			if(cin.fail()) {
+				cin.clear();
+				cin.ignore();
+				cout << "try again" << endl;
+			}
 			switch (p) {
 				
 			case 1:
-				cout << "enter name" << endl;
-				cin >> name;
-
-				break;
-			case 2:
 				cout << "enter name" << endl;
 				cin >> name;
 
@@ -129,152 +118,161 @@ int main() {
 					if (checkname.getname() == name) {
 						cout << "how much do you want to withdraw" << endl;
 						cin >> l;
+						if(cin.fail()) {
+							cin.clear();
+							cin.ignore();
+							cout << "try again" << endl;
+						}
 						checkname.withdraw(l);
-					    
+
 					}
-					
-					
+
+
+				}
+				break;
+			case 2:
+				cout << "enter name" << endl;
+				cin >> name;
+				
+
+				for (int j = 0; j < saveaccount.size(); j++) {
+					if (savename.getname() == name) {
+						cout << "check you balance" << endl;
+
+						savename.calculateInterest();
+
+					}
+
 				}
 				break;
 			case 3:
 				cout << "enter name" << endl;
 				cin >> name;
-				Menu();
-				cin >> i;
-				
-				for (int j = 0; j < saveaccount.size(); j++) {
-					if (savename.getname() == name) {
-						cout << "check you balance" << endl;
-						
-						savename.calculateInterest();
-						
+				// here to look in vector to see how many and check each one for the name
+				for (int j = 0; j < account.size(); j++) {
+
+					id = to_string(j);
+					Bankaccount account(name, id, accountname.getBalance());
+
+					Bankaccount account2(account);
+					account2 = account;
+
+					account2 == account;
+					if (account < account2) {
+						cout << "first account to second account has the smaller balance" << endl;
 					}
-					
+					if (account > account2) {
+						cout << "first account to second account has the bigger balance" << endl;
+					}
+					// when we get the name we can ask what they want to do
+					if (accountname.getname() == name) {
+						cout << "what do you want" << endl;
+						cout << " 1 deposit" << endl;
+						cout << " 2 withdraw" << endl;
+						cout << " 3 check account info" << endl;
+						cout << " 4 exit account" << endl;
+						cin >> a;
+
+						// we loop until they want to get out the account
+						do {
+
+							switch (a) {
+							case 1:
+								// to add then amount to their account
+								cout << " how much you want to deposit" << endl;
+								cin >> d;
+								account += d;
+
+
+								cout << "what do you want" << endl;
+								cout << " 1 deposit" << endl;
+								cout << " 2 withdraw" << endl;
+								cout << " 3 check account info" << endl;
+								cout << " 4 exit account" << endl;
+								cin >> a;
+								break;
+
+
+
+							case 2:
+								// where they withdraw the amount they need
+
+								cout << " how much you want to withdraw" << endl;
+								cin >> w;
+								if (cin.fail()) {
+									cin.clear();
+									cin.ignore();
+									cout << "try again" << endl;
+									cin >> w;
+								}
+								account -= w;
+
+
+
+								cout << "what do you want" << endl;
+								cout << " 1 deposit" << endl;
+								cout << " 2 withdraw" << endl;
+								cout << " 3 check account info" << endl;
+								cout << " 4 exit account" << endl;
+								cin >> a;
+								break;
+
+							case 3:
+
+								printAccount(account2);
+
+								cout << "what do you want" << endl;
+								cout << " 1 deposit" << endl;
+								cout << " 2 withdraw" << endl;
+								cout << " 3 check account info" << endl;
+								cout << " 4 exit account" << endl;
+								cin >> a;
+								break;
+
+							case 4:
+								// leave the account but not the program yet
+								cout << "exit account" << endl;
+
+
+								break;
+
+
+
+							default:
+								// if they do something outside the program can do we ask to do to again and not have the program breaking
+								if (cin.fail()) {
+
+									fail();
+
+									cout << "what do you want" << endl;
+									cout << " 1 deposit" << endl;
+									cout << " 2 withdraw" << endl;
+									cout << " 3 exit account" << endl;
+									cin >> a;
+
+									break;
+								}
+								else {
+									cout << "invaild input try again" << endl;
+
+									cout << "what do you want" << endl;
+									cout << " 1 deposit" << endl;
+									cout << " 2 withdraw" << endl;
+									cout << " 3 exit account" << endl;
+									cin >> a;
+									break;
+								}
+							}
+						} while (a != 4);
+
+					}
+
 				}
-				break;
+				
 			}
 			
 
-			// here to look in vector to see how many and check each one for the name
-			for (int j = 0; j < account.size(); j++) {
-
-				id = to_string(j);
-				Bankaccount account(name, id, accountname.getBalance());
-
-				Bankaccount account2(account);
-				account2 = account;
-
-				account2 == account;
-				if (account < account2) {
-					cout << "first account to second account has the smaller balance" << endl;
-				}
-				if (account > account2) {
-					cout << "first account to second account has the bigger balance" << endl;
-				}
-				// when we get the name we can ask what they want to do
-				if (accountname.getname() == name) {
-					cout << "what do you want" << endl;
-					cout << " 1 deposit" << endl;
-					cout << " 2 withdraw" << endl;
-					cout << " 3 check account info" << endl;
-					cout << " 4 exit account" << endl;
-					cin >> a;
-
-					// we loop until they want to get out the account
-					do {
-
-						switch (a) {
-						case 1:
-							// to add then amount to their account
-							cout << " how much you want to deposit" << endl;
-							cin >> d;
-							account += d;
-
-
-							cout << "what do you want" << endl;
-							cout << " 1 deposit" << endl;
-							cout << " 2 withdraw" << endl;
-							cout << " 3 check account info" << endl;
-							cout << " 4 exit account" << endl;
-							cin >> a;
-							break;
-
-
-
-						case 2:
-							// where they withdraw the amount they need
-
-							cout << " how much you want to withdraw" << endl;
-							cin >> w;
-							if (cin.fail()) {
-								cin.clear();
-								cin.ignore();
-								cout << "try again" << endl;
-								cin >> w;
-							}
-							account -= w;
-
-
-
-							cout << "what do you want" << endl;
-							cout << " 1 deposit" << endl;
-							cout << " 2 withdraw" << endl;
-							cout << " 3 check account info" << endl;
-							cout << " 4 exit account" << endl;
-							cin >> a;
-							break;
-
-						case 3:
-
-							printAccount(account2);
-
-							cout << "what do you want" << endl;
-							cout << " 1 deposit" << endl;
-							cout << " 2 withdraw" << endl;
-							cout << " 3 check account info" << endl;
-							cout << " 4 exit account" << endl;
-							cin >> a;
-							break;
-
-						case 4:
-							// leave the account but not the program yet
-							cout << "exit account" << endl;
-
-
-							break;
-
-
-
-						default:
-							// if they do something outside the program can do we ask to do to again and not have the program breaking
-							if (cin.fail()) {
-
-								fail();
-
-								cout << "what do you want" << endl;
-								cout << " 1 deposit" << endl;
-								cout << " 2 withdraw" << endl;
-								cout << " 3 exit account" << endl;
-								cin >> a;
-
-								break;
-							}
-							else {
-								cout << "invaild input try again" << endl;
-
-								cout << "what do you want" << endl;
-								cout << " 1 deposit" << endl;
-								cout << " 2 withdraw" << endl;
-								cout << " 3 exit account" << endl;
-								cin >> a;
-								break;
-							}
-						}
-					} while (a != 4);
-
-				}
-
-			}
+			
 
 			Menu();
 			cin >> i;

@@ -32,6 +32,8 @@ public:
 	void deposit(double amount);
 
 	virtual bool withdraw(double amount);
+
+	
 	
 
 
@@ -53,7 +55,7 @@ private:
 	double transactionFee;
 
 public:
-	checkingaccount(double fee = 5) : transactionFee(fee) {};
+	checkingaccount(std::string& n, std::string k, double b, double fee = 5) : Bankaccount(n, k, b),transactionFee(fee) {}
 
 	bool withdraw(double amount) override;
 
@@ -62,7 +64,7 @@ class savingaccount : public Bankaccount {
 private:
 	double interestRate;
 public:
-	savingaccount(double rate = 1.4) : interestRate(rate) {};
+	savingaccount(std::string& n, std::string k, double b, double rate = 1.4) :Bankaccount(n, k, b) , interestRate(rate) {};
 
 	void calculateInterest();
 

@@ -162,14 +162,14 @@ bool Bankaccount::withdraw(double amount) {
 
 };
 
-
 bool checkingaccount::withdraw(double amount) {
-
 	double total = amount + transactionFee;
+	cout << getBalance() << endl;
 	return Bankaccount::withdraw(total);
 }
 void savingaccount::calculateInterest() {
 	double interest = getBalance() * interestRate;
 	updatebalance(interest);
+	cout << getBalance() << endl;
 
 };
