@@ -22,8 +22,6 @@ static Bankaccount createAccountFromInput() {
 		cin.ignore();
 		cout << "try again" << endl;
 	}
-	cout << "Enter start balance " << endl;
-	cin >> balance;
 	return Bankaccount(name, id, balance);
 }
 
@@ -36,7 +34,8 @@ int main() {
 	savingaccount savename;
 	vector<Bankaccount> account;
 
-	vector<std::unique_ptr<Bankaccount>> accounts;
+	vector<std::unique_ptr<checkingaccount>> checkaccount;
+	vector<std::unique_ptr<savingaccount>> saveaccount;
 	\
 	// my void set i use to save time and pain to put them inside my code
 
@@ -48,104 +47,113 @@ int main() {
 	int i;
 	int a;
 	int k = 0;
+	int p = 0;
 	int l;
 	string id;
 	string name;
 	
 	Menu();
 	cin >> i;
-
 	// we loop until they want to get out the program
 	do {
+		
 		// where the use sign a account or log into it
 		switch (i) {
 		case 1:
+			cout << "what account you want to make" << endl;
+			cout << "1 basic bankaccount" << endl;
+			cout << "2 checking account" << endl;
+			cout << "3 saving account" << endl;
+			cin >> k;
 			switch (k) {
-				cout << "what account you want to make" << endl;
-				cout << "1 basic bankaccount" << endl;
-				cout << "2 checking account" << endl;
-				cout << "3 saving account" << endl;
-				cin >> k;
+				
 
 			case 1:
 				cout << "Enter name" << endl;
 				cin >> name;
-
 
 				createAccountFromInput();
 				// where we get the name and add to the vector
 				accountname.setname(name);
 				account.push_back(Bankaccount(accountname));
+				Menu();
+				cin >> i;
+				break;
 			case 2:
 				cout << "Enter name" << endl;
 				cin >> name;
 
-
-				createAccountFromInput();
 				// where we get the name and add to the vector
 				checkname.setname(name);
-				accounts.push_back(std::make_unique<checkingaccount>(checkname));
+				checkaccount.push_back(std::make_unique<checkingaccount>(checkname));
+				Menu();
+				cin >> i;
+				
+				break;
 			case 3:
 				cout << "Enter name" << endl;
 				cin >> name;
 
 
-				createAccountFromInput();
+				
 				// where we get the name and add to the vector
 				savename.setname(name);
-				accounts.push_back(std::make_unique<savingaccount>(savename));
+				saveaccount.push_back(std::make_unique<savingaccount>(savename));
+				Menu();
+				cin >> i;
+				
+				break;
 
 			}
 			
-			
-
-
-
-			Menu();
-			cin >> i;
-
-
-			break;
 
 
 		case 2:
-			switch (k) {
-
-				cout << "what account you want to make" << endl;
-				cout << "1 basic bankaccount" << endl;
-				cout << "2 checking account" << endl;
-				cout << "3 saving account" << endl;
-				cin >> k;
+			cout << "what account you want to make" << endl;
+			cout << "1 basic bankaccount" << endl;
+			cout << "2 checking account" << endl;
+			cout << "3 saving account" << endl;
+			cin >> p;
+			switch (p) {
+				
 			case 1:
 				cout << "enter name" << endl;
 				cin >> name;
 
-
+				break;
 			case 2:
 				cout << "enter name" << endl;
 				cin >> name;
 
-				for (int j = 0; j < accounts.size(); j++) {
-					if (accountname.getname() == name) {
+				for (int j = 0; j < checkaccount.size(); j++) {
+					if (checkname.getname() == name) {
 						cout << "how much do you want to withdraw" << endl;
 						cin >> l;
 						checkname.withdraw(l);
+					    
 					}
+					
+					
 				}
+				break;
 			case 3:
 				cout << "enter name" << endl;
 				cin >> name;
-				for (int j = 0; j < accounts.size(); j++) {
-					if (accountname.getname() == name) {
+				Menu();
+				cin >> i;
+				
+				for (int j = 0; j < saveaccount.size(); j++) {
+					if (savename.getname() == name) {
 						cout << "check you balance" << endl;
 						
 						savename.calculateInterest();
+						
 					}
+					
 				}
-
+				break;
 			}
-			cout << "enter name" << endl;
-			cin >> name;
+			
 
 			// here to look in vector to see how many and check each one for the name
 			for (int j = 0; j < account.size(); j++) {
