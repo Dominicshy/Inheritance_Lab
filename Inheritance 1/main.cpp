@@ -24,7 +24,7 @@ static Bankaccount createAccountFromInput() {
 		cout << "try again" << endl;
 	}
 	
-	
+	// use for main and sub class to vector
 	return Bankaccount(name, id, b) , checkingaccount(name, id, b) , savingaccount(name, id, b);
 }
 
@@ -35,7 +35,7 @@ int main() {
 	Bankaccount accountname;
 	
 	vector<Bankaccount> account;
-
+	// use for the sub class
 	vector<std::unique_ptr<Bankaccount>> checkaccount;
 	vector<std::unique_ptr<Bankaccount>> saveaccount;
 	
@@ -55,6 +55,7 @@ int main() {
 	int b = 0;
 	string id;
 	string name;
+	// set up the type of the class with name we are using
 	checkingaccount checkname(name, id, b);
 	savingaccount savename(name, id, b);
 
@@ -98,11 +99,13 @@ int main() {
 
 
 		case 2:
+			// ask what type of account you want to use
 			cout << "what account to log in" << endl;
 			cout << "1 checking account" << endl;
 			cout << "2 saving account" << endl;
 			cout << "3 basic bankaccount" << endl;
 			cin >> p;
+			// if they input a letter
 			if(cin.fail()) {
 				cin.clear();
 				cin.ignore();
@@ -113,7 +116,7 @@ int main() {
 			case 1:
 				cout << "enter name" << endl;
 				cin >> name;
-
+				// use for checking account fuction and check if it right
 				for (int j = 0; j < checkaccount.size(); j++) {
 					if (checkname.getname() == name) {
 						cout << "how much do you want to withdraw" << endl;
@@ -134,7 +137,7 @@ int main() {
 				cout << "enter name" << endl;
 				cin >> name;
 				
-
+				// use for saveing account fuction and check if it right
 				for (int j = 0; j < saveaccount.size(); j++) {
 					if (savename.getname() == name) {
 						cout << "check you balance" << endl;

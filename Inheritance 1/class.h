@@ -50,19 +50,22 @@ private:
 
 
 };
+// sub-account of the main one
 class checkingaccount : public Bankaccount {
 private:
 	double transactionFee;
-
+	// use base account with one we add for only this class
 public:
 	checkingaccount(std::string& n, std::string k, double b, double fee = 5) : Bankaccount(n, k, b),transactionFee(fee) {}
 
 	bool withdraw(double amount) override;
 
 };
+//sub-account of the main one
 class savingaccount : public Bankaccount {
 private:
 	double interestRate;
+	// use the base account with one add for this class only
 public:
 	savingaccount(std::string& n, std::string k, double b, double rate = 1.4) :Bankaccount(n, k, b) , interestRate(rate) {};
 

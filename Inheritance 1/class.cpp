@@ -161,12 +161,13 @@ bool Bankaccount::withdraw(double amount) {
 
 
 };
-
+// this is the method when use a sub class checkingaccount
 bool checkingaccount::withdraw(double amount) {
 	double total = amount + transactionFee;
 	cout << getBalance() << endl;
 	return Bankaccount::withdraw(total);
 }
+//  this is the method when use a sub class savingaccount
 void savingaccount::calculateInterest() {
 	double interest = getBalance() * interestRate;
 	updatebalance(interest);
